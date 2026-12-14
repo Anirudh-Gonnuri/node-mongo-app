@@ -1,0 +1,34 @@
+# Notes app + MongoDB. Start: docker compose up -d   Open: http://localhost:3050
+services:
+  app:
+    image: anirudh68/node-mongo-app:1.0.0
+    build: .
+    ports:
+      - "3050:3000"
+    environment:
+      MONGO_URL: mongodb://mongo:27017/notes   # "mongo" resolves via the compose network's DNS
+    depends_on:
+      mongo:
+        condition: service_healthy             # wait until MongoDB answers a ping
+    networks: [backend]
+    restart: unless-stopped
+
+  mongo:
+    image: mongo:7
+    volumes:
+      - mongo-data:/data/db                    # data survives container removal
+    healthcheck:
+      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+      start_period: 10s
+    networks: [backend]                        # not published to the host: only the app can reach it
+    restart: unless-stopped
+
+networks:
+  backend:
+    driver: bridge
+
+volumes:
+  mongo-data:
