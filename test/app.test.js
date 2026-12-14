@@ -44,6 +44,7 @@ test('notes can be created and listed', async () => {
     assert.strictEqual(list[0].text, 'hello');
     const page = await (await fetch(`${base}/`)).text();
     assert.match(page, /hello/);
+    assert.match(page, /1 note saved/);
   });
 });
 

@@ -13,13 +13,14 @@ function validateNote(body) {
 
 function renderPage(notes) {
   const items = notes
-    .map((n) => `<li>${escapeHtml(n.text)}</li>`)
+    .map((n) => `<li>${escapeHtml(n.text)} <small>${new Date(n.createdAt).toLocaleString('en-IN')}</small></li>`)
     .join('');
   return `<!doctype html>
 <html><head><meta charset="utf-8"><title>Notes</title>
 <style>body{font-family:Segoe UI,sans-serif;max-width:640px;margin:40px auto;color:#222}
-h1{color:#2e7d32}input{padding:8px;width:70%}button{padding:8px 16px}li{padding:4px 0}</style></head>
+h1{color:#2e7d32}input{padding:8px;width:70%}button{padding:8px 16px}li{padding:4px 0}small{color:#888;margin-left:8px}.count{color:#555}</style></head>
 <body><h1>Notes</h1>
+<p class="count">${notes.length} note${notes.length === 1 ? '' : 's'} saved</p>
 <form method="post" action="/notes"><input name="text" placeholder="Write a note" maxlength="200" required>
 <button>Add</button></form>
 <ul>${items || '<li><em>No notes yet</em></li>'}</ul>
