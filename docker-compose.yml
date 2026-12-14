@@ -7,6 +7,7 @@ services:
       - "3050:3000"
     environment:
       MONGO_URL: mongodb://mongo:27017/notes   # "mongo" resolves via the compose network's DNS
+      TZ: Asia/Kolkata                         # show note times in IST
     depends_on:
       mongo:
         condition: service_healthy             # wait until MongoDB answers a ping
