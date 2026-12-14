@@ -1,0 +1,25 @@
+gh run view 49207069969 --job=151377837755
+
+✓ main CI · 49207069969
+Triggered via push less than a minute ago
+
+✓ build in 19s (ID 151377837755)
+  ✓ Set up job
+  ✓ Run actions/checkout@v5
+  ✓ Run actions/setup-node@v5
+  ✓ Install dependencies
+  ✓ Build check
+  ✓ Run tests
+  ✓ Docker image builds
+  ✓ Post Run actions/setup-node@v5
+  ✓ Post Run actions/checkout@v5
+  ✓ Complete job
+
+To see the full job log, try: gh run view --log --job=151377837755
+View this run on GitHub: https://github.com/Anirudh-Gonnuri/node-mongo-app/actions/runs/49207069969
+gh run view 49207069969 --log | grep -E 'build check passed|tests [0-9]|pass [0-9]|fail [0-9]|naming to docker.io' | cut -f3- | cut -c30-
+build check passed: 3 files
+# tests 4
+# pass 4
+# fail 0
+#13 naming to docker.io/library/node-mongo-app:ci-9e6ba9366e9818783a907c9b4500f6dd55482385 done

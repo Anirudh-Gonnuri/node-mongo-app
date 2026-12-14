@@ -1,0 +1,11 @@
+docker build -t anirudh68/node-mongo-app:1.0.0 -t anirudh68/node-mongo-app:latest . 2>&1 | tail -6
+#12 naming to docker.io/anirudh68/node-mongo-app:1.0.0 0.0s done
+#12 unpacking to docker.io/anirudh68/node-mongo-app:1.0.0
+#12 unpacking to docker.io/anirudh68/node-mongo-app:1.0.0 0.1s done
+#12 naming to docker.io/anirudh68/node-mongo-app:latest done
+#12 unpacking to docker.io/anirudh68/node-mongo-app:latest 0.0s done
+#12 DONE 0.7s
+docker images anirudh68/node-mongo-app
+IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA
+anirudh68/node-mongo-app:1.0.0    c078945dda5e        209MB         50.7MB        
+anirudh68/node-mongo-app:latest   c078945dda5e        209MB         50.7MB        

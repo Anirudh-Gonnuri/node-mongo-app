@@ -1,0 +1,15 @@
+git log --oneline --graph
+*   00a1275 Merge pull request #1 from Anirudh-Gonnuri/feat/note-timestamps
+|\  
+| * 4fbbc00 feat: show note count and creation time on the page
+|/  
+* f2419f2 ci: add GitHub Actions workflow for install, build, test and docker build
+* 4cb2a85 build: add docker-compose with MongoDB, network and volume
+* a8342bd build: add production Dockerfile
+* 575c698 test: add node:test suite for notes API and health route
+* 9b1c6cd feat: add Express notes app backed by MongoDB
+gh pr view 1 --json number,title,state,headRefName,baseRefName,mergedAt,url -q "\"PR #\(.number) \(.title)\nstate: \(.state)  \(.headRefName) -> \(.baseRefName)\nmerged: \(.mergedAt)\n\(.url)\""
+PR #1 feat: show note count and creation time
+state: MERGED  feat/note-timestamps -> main
+merged: 2026-12-14T03:22:12Z
+https://github.com/Anirudh-Gonnuri/node-mongo-app/pull/1

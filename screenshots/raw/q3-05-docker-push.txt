@@ -1,0 +1,29 @@
+docker push anirudh68/node-mongo-app:1.0.0 | grep -v Waiting
+The push refers to repository [docker.io/anirudh68/node-mongo-app]
+6a0ac1617861: Layer already exists
+23cbc44d6b07: Already exists
+4feea04c1543: Layer already exists
+2c376f369e5b: Layer already exists
+44136fa355b3: Already exists
+e4e21be22a00: Layer already exists
+b2cbbfe903b0: Layer already exists
+fff4e2c1b189: Layer already exists
+60a6e73c88e0: Layer already exists
+87770e4feb80: Layer already exists
+1.0.0: digest: sha256:c078945dda5eed02f9de50c67639e551e18a4464cbb20b0715c633f089c7408a size: 856
+docker push anirudh68/node-mongo-app:latest | grep -v Waiting
+The push refers to repository [docker.io/anirudh68/node-mongo-app]
+44136fa355b3: Already exists
+6a0ac1617861: Layer already exists
+23cbc44d6b07: Already exists
+2c376f369e5b: Layer already exists
+4feea04c1543: Layer already exists
+e4e21be22a00: Layer already exists
+b2cbbfe903b0: Layer already exists
+fff4e2c1b189: Layer already exists
+87770e4feb80: Layer already exists
+60a6e73c88e0: Layer already exists
+latest: digest: sha256:c078945dda5eed02f9de50c67639e551e18a4464cbb20b0715c633f089c7408a size: 856
+curl -s "https://hub.docker.com/v2/repositories/anirudh68/node-mongo-app/tags?page_size=5" | python3 -c "import json,sys; [print(t[\"name\"], t[\"last_updated\"]) for t in json.load(sys.stdin)[\"results\"]]"
+latest 2026-12-14T03:23:48.953623Z
+1.0.0 2026-12-14T03:23:40.278934Z

@@ -1,0 +1,10 @@
+curl -s localhost:3050/health; echo
+{"status":"ok","db":"up"}
+curl -s -X POST localhost:3050/api/notes -H 'content-type: application/json' -d '{"text":"Deployed with Docker Compose"}'; echo
+{"text":"Deployed with Docker Compose","createdAt":"2026-12-14T03:35:05.655Z"}
+curl -s -X POST localhost:3050/api/notes -H 'content-type: application/json' -d '{"text":"Data lives in the mongo-data volume"}'; echo
+{"text":"Data lives in the mongo-data volume","createdAt":"2026-12-14T03:35:05.856Z"}
+curl -s localhost:3050/api/notes; echo
+[{"text":"Data lives in the mongo-data volume","createdAt":"2026-12-14T03:35:05.856Z"},{"text":"Deployed with Docker Compose","createdAt":"2026-12-14T03:35:05.655Z"}]
+docker compose logs app --tail 3
+app-1  | notes app listening on :3000

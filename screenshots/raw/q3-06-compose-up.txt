@@ -1,0 +1,23 @@
+docker compose up -d --pull never 2>&1
+ Network node-mongo-app_backend Creating 
+ Network node-mongo-app_backend Creating 
+ Volume node-mongo-app_mongo-data Creating 
+ Volume node-mongo-app_mongo-data Creating 
+ Volume node-mongo-app_mongo-data Created 
+ Volume node-mongo-app_mongo-data Created 
+ Network node-mongo-app_backend Created 
+ Network node-mongo-app_backend Created 
+ Container node-mongo-app-mongo-1 Creating 
+ Container node-mongo-app-mongo-1 Created 
+ Container node-mongo-app-app-1 Creating 
+ Container node-mongo-app-app-1 Created 
+ Container node-mongo-app-mongo-1 Starting 
+ Container node-mongo-app-mongo-1 Started 
+ Container node-mongo-app-mongo-1 Waiting 
+ Container node-mongo-app-mongo-1 Healthy 
+ Container node-mongo-app-app-1 Starting 
+ Container node-mongo-app-app-1 Started 
+docker compose ps
+NAME                     IMAGE                            COMMAND                  SERVICE   CREATED          STATUS                           PORTS
+node-mongo-app-app-1     anirudh68/node-mongo-app:1.0.0   "docker-entrypoint.s…"   app       24 seconds ago   Up 1 second (health: starting)   0.0.0.0:3050->3000/tcp, [::]:3050->3000/tcp
+node-mongo-app-mongo-1   mongo:7                          "docker-entrypoint.s…"   mongo     24 seconds ago   Up 22 seconds (healthy)          27017/tcp

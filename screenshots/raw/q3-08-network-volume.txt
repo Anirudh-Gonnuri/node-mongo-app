@@ -1,0 +1,42 @@
+docker network ls --filter name=node-mongo-app
+NETWORK ID     NAME                     DRIVER    SCOPE
+125e41559a76   node-mongo-app_backend   bridge    local
+docker volume ls --filter name=node-mongo-app
+DRIVER    VOLUME NAME
+local     node-mongo-app_mongo-data
+docker network inspect node-mongo-app_backend --format "{{range .Containers}}{{.Name}} {{.IPv4Address}}{{println}}{{end}}"
+node-mongo-app-mongo-1 172.23.0.2/16
+node-mongo-app-app-1 172.23.0.3/16
+
+docker compose down 2>&1
+ Container node-mongo-app-app-1 Stopping 
+ Container node-mongo-app-app-1 Stopped 
+ Container node-mongo-app-app-1 Removing 
+ Container node-mongo-app-app-1 Removed 
+ Container node-mongo-app-mongo-1 Stopping 
+ Container node-mongo-app-mongo-1 Stopped 
+ Container node-mongo-app-mongo-1 Removing 
+ Container node-mongo-app-mongo-1 Removed 
+ Network node-mongo-app_backend Removing 
+ Network node-mongo-app_backend Removed 
+docker compose up -d --pull never 2>&1
+ Network node-mongo-app_backend Creating 
+ Network node-mongo-app_backend Creating 
+ Network node-mongo-app_backend Created 
+ Network node-mongo-app_backend Created 
+ Container node-mongo-app-mongo-1 Creating 
+ Container node-mongo-app-mongo-1 Created 
+ Container node-mongo-app-app-1 Creating 
+ Container node-mongo-app-app-1 Created 
+ Container node-mongo-app-mongo-1 Starting 
+ Container node-mongo-app-mongo-1 Started 
+ Container node-mongo-app-mongo-1 Waiting 
+ Container node-mongo-app-mongo-1 Healthy 
+ Container node-mongo-app-app-1 Starting 
+ Container node-mongo-app-app-1 Started 
+sleep 15; curl -s localhost:3050/api/notes; echo
+[{"text":"Data lives in the mongo-data volume","createdAt":"2026-12-14T03:35:05.856Z"},{"text":"Deployed with Docker Compose","createdAt":"2026-12-14T03:35:05.655Z"}]
+docker compose ps
+NAME                     IMAGE                            COMMAND                  SERVICE   CREATED              STATUS                        PORTS
+node-mongo-app-app-1     anirudh68/node-mongo-app:1.0.0   "docker-entrypoint.s…"   app       About a minute ago   Up 24 seconds (healthy)       0.0.0.0:3050->3000/tcp, [::]:3050->3000/tcp
+node-mongo-app-mongo-1   mongo:7                          "docker-entrypoint.s…"   mongo     About a minute ago   Up About a minute (healthy)   27017/tcp

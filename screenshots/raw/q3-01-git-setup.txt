@@ -1,0 +1,9 @@
+git config --global user.name
+Anirudh G
+git remote -v
+origin	https://github.com/Anirudh-Gonnuri/node-mongo-app.git (fetch)
+origin	https://github.com/Anirudh-Gonnuri/node-mongo-app.git (push)
+git branch -a
+* main
+  remotes/origin/feat/note-timestamps
+  remotes/origin/main
